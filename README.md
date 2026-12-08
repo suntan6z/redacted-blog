@@ -9,3 +9,7 @@ Projet pédagogique réalisé par Lorenzo Loconsole au CNAM (DSP DevOps 2026-202
 ## Lancer en local
 
 Aucune installation ni compilation : ouvrir `index.html` dans un navigateur.
+
+## Dépôts
+
+Le dépôt principal est sur [Forgejo](https://git.legaragenumerique.fr/enzo/redacted-blog). [GitHub](https://github.com/suntan6z/redacted-blog) n'est qu'un miroir mis à jour automatiquement : ne rien modifier directement dessus.
