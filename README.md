@@ -10,6 +10,26 @@ Projet pédagogique réalisé par Lorenzo Loconsole au CNAM (DSP DevOps 2026-202
 
 Aucune installation ni compilation : ouvrir `index.html` dans un navigateur.
 
+La page « Thèmes » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans le projet (`assets/vendor/bootstrap/`) : elle fonctionne aussi hors ligne. Seule la galerie a besoin de JavaScript pour défiler.
+
+## Pages
+
+| Fichier | Contenu |
+| --- | --- |
+| `index.html` | Accueil : derniers articles et vidéo |
+| `article-1.html` à `article-4.html` | Articles |
+| `guide.html` | Guide des applis respectueuses de la vie privée |
+| `bootstrap.html` | Thèmes du blog : galerie et cartes Bootstrap |
+| `contact.html` | Formulaire de contact |
+| `mentions.html` | Mentions légales et crédits |
+| `404.html` | Page d'erreur (activée par `.htaccess`) |
+
+## Crédits
+
+- Photos de la page Thèmes : [Unsplash](https://unsplash.com/license)
+- [Bootstrap](https://getbootstrap.com/) 5.3 : licence MIT
+- Polices Arimo et Libre Caslon Condensed : SIL Open Font License
+
 ## Dépôts
 
 Le dépôt principal est sur [Gitea](https://git.legaragenumerique.fr/enzo/redacted-blog). [GitHub](https://github.com/suntan6z/redacted-blog) n'est qu'un miroir mis à jour automatiquement : ne rien modifier directement dessus.

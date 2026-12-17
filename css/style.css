@@ -149,6 +149,20 @@ header {
   .logo:focus-visible .logo-letter {
     animation: none;
   }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cards article,
+  .bs-cards .card {
+    transition: none;
+  }
+
+  .cards article:hover,
+  .bs-cards .card:hover {
+    transform: none;
+  }
 }
 
 /* Menu */
@@ -307,6 +321,17 @@ main {
 
 .article-page .read-more {
   padding: 10px 0;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Page 404 */
+
+.page-404 {
+  padding: 40px 0;
 }
 
 /* Guide et tableau */
@@ -477,4 +502,155 @@ footer a:hover {
 
 footer a:focus-visible {
   outline-color: var(--accent-light);
+}
+
+/* Page Bootstrap : on neutralise les styles par défaut de Bootstrap
+   pour garder l'identité du site (menu, pied de page, titres) */
+
+/* Pied de page collé en bas même si la page est courte */
+.page-bootstrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-bootstrap main {
+  width: 100%;
+  flex-grow: 1;
+}
+
+.page-bootstrap header ul,
+.page-bootstrap footer ul {
+  padding-left: 0;
+}
+
+.page-bootstrap nav ul,
+.page-bootstrap footer p,
+.page-bootstrap .intro p {
+  margin-bottom: 0;
+}
+
+.page-bootstrap h1 {
+  font-size: 2em;
+  font-weight: 700;
+}
+
+/* Cartes Bootstrap habillées comme les cartes de l'accueil */
+
+.bs-cards {
+  margin-bottom: 40px;
+}
+
+.bs-cards .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bs-cards .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.bs-cards .card-img-top {
+  height: 160px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.bs-cards .card-body {
+  padding: 0;
+}
+
+.bs-cards .card-title,
+.bs-cards .card-text {
+  margin: 0;
+  padding: 10px 15px;
+}
+
+.bs-cards .card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Galerie (carrousel Bootstrap) */
+
+.galerie {
+  margin-bottom: 40px;
+}
+
+.galerie .carousel {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.galerie .carousel-item img {
+  height: 380px;
+  object-fit: cover;
+}
+
+/* Voile sombre en bas de l'image pour que la légende reste lisible */
+.galerie .carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+.galerie .carousel-caption {
+  z-index: 1;
+}
+
+.galerie .carousel-caption h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.galerie .carousel-caption p {
+  margin-bottom: 0;
+}
+
+.galerie-pause {
+  display: block;
+  margin: 10px auto 0;
+  padding: 6px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.galerie-pause:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.galerie .carousel-indicators {
+  z-index: 2;
+}
+
+.galerie .carousel-indicators .active {
+  background-color: var(--accent-light);
+}
+
+@media (max-width: 600px) {
+  .galerie .carousel-item img {
+    height: 220px;
+  }
+
+  .galerie .carousel-caption p {
+    display: none;
+  }
+
+  .galerie .carousel-caption h2 {
+    font-size: 1.25rem;
+  }
 }
