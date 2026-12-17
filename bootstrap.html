@@ -15,7 +15,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 
 <body class="page-bootstrap">
@@ -46,7 +46,7 @@
             <ul>
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="guide.html">Guide</a></li>
-                <li><a href="bootstrap.html" aria-current="page">Thèmes</a></li>
+                <li><a href="bootstrap.html" aria-current="page">Bootstrap</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
@@ -58,9 +58,9 @@
             <p>Quatre sujets que je suis de près sur redacted.blog.</p>
         </section>
 
-        <!-- Galerie Bootstrap : défile toute seule toutes les 4 secondes -->
+        <!-- Galerie Bootstrap : défile toute seule toutes les 4 secondes (rythmée par la barre de progression) -->
         <section class="galerie" aria-label="Galerie d'images">
-            <div id="galerie" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="false">
+            <div id="galerie" class="carousel slide carousel-fade" data-bs-interval="false" data-bs-pause="false">
                 <div class="carousel-indicators">
                     <button type="button" data-bs-target="#galerie" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Image 1"></button>
                     <button type="button" data-bs-target="#galerie" data-bs-slide-to="1" aria-label="Image 2"></button>
@@ -184,40 +184,34 @@
 
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script>
-        // Bouton lecture / pause de la galerie.
-        // Pas de défilement automatique si l'utilisateur a demandé à réduire les animations.
+        // Galerie : c'est la barre de progression (animation CSS de 4 s) qui donne le rythme.
+        // Quand la barre de l'image affichée est pleine, on passe à l'image suivante.
+        // La pause fige simplement la barre là où elle en est.
         const elGalerie = document.getElementById('galerie');
         const bouton = document.getElementById('galerie-pause');
         const iconePause = bouton.querySelector('.icone-pause');
         const iconeLecture = bouton.querySelector('.icone-lecture');
-        let galerie = bootstrap.Carousel.getOrCreateInstance(elGalerie);
+        const galerie = bootstrap.Carousel.getOrCreateInstance(elGalerie, { interval: false, pause: false });
         let enPause = false;
+
+        elGalerie.addEventListener('animationend', (e) => {
+            if (e.animationName === 'barre-progression' && !enPause) {
+                galerie.next();
+            }
+        });
 
         function majGalerie(pause) {
             enPause = pause;
-            // On recrée le carrousel avec ou sans défilement automatique
-            galerie.dispose();
-            galerie = new bootstrap.Carousel(elGalerie, {
-                interval: pause ? false : 4000,
-                ride: pause ? false : 'carousel',
-                pause: false
-            });
             elGalerie.classList.toggle('en-pause', pause);
-            if (!pause) {
-                // On relance l'animation de la barre en même temps que le minuteur
-                const barre = elGalerie.querySelector('.carousel-indicators .active');
-                barre.classList.remove('active');
-                void barre.offsetWidth;
-                barre.classList.add('active');
-                galerie.cycle();
-            }
-            iconePause.hidden = pause;
-            iconeLecture.hidden = !pause;
+            // Les icônes sont des SVG : on modifie l'attribut hidden directement
+            iconePause.toggleAttribute('hidden', pause);
+            iconeLecture.toggleAttribute('hidden', !pause);
             bouton.setAttribute('aria-label', pause ? 'Reprendre le défilement' : 'Mettre en pause le défilement');
         }
 
         bouton.addEventListener('click', () => majGalerie(!enPause));
 
+        // Pas de défilement automatique si l'utilisateur a demandé à réduire les animations
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             majGalerie(true);
         }

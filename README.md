@@ -10,7 +10,7 @@ Projet pédagogique réalisé par Lorenzo Loconsole au CNAM (DSP DevOps 2026-202
 
 Aucune installation ni compilation : ouvrir `index.html` dans un navigateur.
 
-La page « Thèmes » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans le projet (`assets/vendor/bootstrap/`) : elle fonctionne aussi hors ligne. Seule la galerie a besoin de JavaScript pour défiler.
+La page « Bootstrap » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans le projet (`assets/vendor/bootstrap/`) : elle fonctionne aussi hors ligne. Seule la galerie a besoin de JavaScript pour défiler.
 
 ## Pages
 
@@ -26,7 +26,7 @@ La page « Thèmes » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans l
 
 ## Crédits
 
-- Photos de la page Thèmes : [Unsplash](https://unsplash.com/license)
+- Photos de la page Bootstrap : [Unsplash](https://unsplash.com/license)
 - [Bootstrap](https://getbootstrap.com/) 5.3 : licence MIT
 - Polices Arimo et Libre Caslon Condensed : SIL Open Font License
 

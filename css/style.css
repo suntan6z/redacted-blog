@@ -667,10 +667,14 @@ footer a:focus-visible {
   animation: barre-progression 4s linear forwards;
 }
 
-/* En pause : la barre de l'image affichée reste pleine */
+/* Barre de l'image affichée un peu plus claire, pour la repérer même vide */
+.galerie .carousel-indicators .active {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* En pause : la barre se fige là où elle en est */
 .galerie .en-pause .carousel-indicators .active::after {
-  animation: none;
-  width: 100%;
+  animation-play-state: paused;
 }
 
 @keyframes barre-progression {
