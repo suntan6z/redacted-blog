@@ -1,0 +1,44 @@
+# Déploiement automatique sur InfinityFree (lorenzo.ct.ws)
+#
+# À chaque mise à jour de la branche main (le miroir GitHub est mis à jour
+# depuis Gitea), les fichiers du site sont envoyés par FTP dans htdocs.
+# Seuls les fichiers modifiés depuis le dernier envoi sont transférés.
+#
+# Identifiants FTP à enregistrer dans les secrets du dépôt GitHub
+# (Settings > Secrets and variables > Actions) :
+#   FTP_SERVER    ftpupload.net
+#   FTP_USERNAME  identifiant if0_...
+#   FTP_PASSWORD  mot de passe du compte d'hébergement
+
+name: Déploiement sur InfinityFree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permet aussi de lancer l'envoi à la main depuis l'onglet Actions
+
+concurrency:
+  group: deploiement
+  cancel-in-progress: false
+
+jobs:
+  deploiement:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Envoyer le site par FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .claude/**
+            README.md
+            **/.DS_Store

@@ -37,3 +37,7 @@ Les articles et le guide chargent `js/lecture.js` : barre de progression de lect
 ## Dépôts
 
 Le dépôt principal est sur [Gitea](https://git.legaragenumerique.fr/enzo/redacted-blog), l'instance du Garage Numérique. [GitHub](https://github.com/suntan6z/redacted-blog) n'est qu'un miroir mis à jour automatiquement : ne rien modifier directement dessus.
+
+## Déploiement
+
+Le site est envoyé automatiquement sur InfinityFree (dossier `htdocs`) par GitHub Actions, à chaque mise à jour du miroir GitHub : voir `.github/workflows/deploiement.yml`. Les identifiants FTP sont stockés dans les secrets du dépôt GitHub (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`), jamais dans le code. L'envoi peut aussi être lancé à la main depuis l'onglet **Actions** de GitHub.
