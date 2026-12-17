@@ -12,6 +12,8 @@ Aucune installation ni compilation : ouvrir `index.html` dans un navigateur.
 
 La page « Bootstrap » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans le projet (`assets/vendor/bootstrap/`). Elle affiche aussi une carte [Leaflet](https://leafletjs.com/) 1.9.4 (`assets/vendor/leaflet/`) centrée sur le CNAM. Les bibliothèques sont dans le projet, mais le fond de carte OpenStreetMap a besoin d'Internet. La galerie et la carte ont besoin de JavaScript.
 
+Les articles et le guide chargent `js/lecture.js` : barre de progression de lecture et bouton « retour en haut ». Sans JavaScript, ils restent lisibles normalement.
+
 ## Pages
 
 | Fichier | Contenu |

@@ -753,3 +753,113 @@ footer a:focus-visible {
     height: 280px;
   }
 }
+
+/* Confort de lecture : barre de progression en haut de l'écran */
+
+.progression-lecture {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 4px;
+  background: transparent;
+}
+
+.progression-lecture span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Liens vers l'article précédent et suivant */
+
+.article-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin: 30px 0 10px;
+}
+
+.article-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 15px;
+  color: var(--text);
+  font-family: "Libre", Georgia, serif;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.article-nav a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.article-nav span {
+  font-family: "Arimo", Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.article-nav-suiv {
+  grid-column: -2;
+  text-align: right;
+}
+
+/* Bouton « retour en haut » */
+
+.retour-haut {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: white;
+  background: var(--accent);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background 0.2s;
+}
+
+.retour-haut.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.retour-haut:hover {
+  background: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retour-haut,
+  .article-nav a {
+    transition: none;
+  }
+}
+
+@media print {
+  .progression-lecture,
+  .retour-haut,
+  .article-nav {
+    display: none;
+  }
+}

@@ -14,13 +14,14 @@
     <link rel="icon" href="assets/favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 
 <body>
+    <div class="progression-lecture" aria-hidden="true"><span></span></div>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <header>
+    <header id="haut">
         <a class="logo" href="index.html">
             <svg role="img" aria-label="redacted.blog, retour à l'accueil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4184 2152">
             <g transform="translate(0 2152) scale(.1 -.1)">
@@ -54,7 +55,7 @@
     <main id="contenu">
         <article class="article-page">
             <h1>iPhone Duo : Apple dévoile son premier iPhone pliable</h1>
-            <p class="date">Publié le <time datetime="2026-10-05">5 octobre 2026</time> par Lorenzo</p>
+            <p class="date">Publié le <time datetime="2026-10-05">5 octobre 2026</time> par Lorenzo · 1 min de lecture</p>
             <img src="img/4.iphone.jpg" alt="L'iPhone Duo, premier iPhone pliable d'Apple" width="660" height="528">
 
             <p>Après des années de rumeurs, Apple se lance à son tour sur le marché des smartphones pliables avec l'iPhone Duo. Fermé, il ressemble à un iPhone classique ; ouvert, il se transforme en petite tablette.</p>
@@ -69,6 +70,10 @@
 
             <h2>Faut-il craquer ?</h2>
             <p>Comme pour toute première génération, la prudence reste de mise : solidité de la charnière, pli visible de l'écran et coût de réparation seront à surveiller dans les premiers tests. À ce prix, l'iPhone Duo s'adresse surtout aux passionnés prêts à essuyer les plâtres.</p>
+
+            <nav class="article-nav" aria-label="Autres articles">
+                <a class="article-nav-prec" href="article-3.html"><span>&larr; Article précédent</span>Chat Control : de quoi parle-t-on, et pourquoi inquiète-t-il ?</a>
+            </nav>
 
             <a class="read-more" href="index.html#articles">&larr; Retour aux articles</a>
         </article>
@@ -95,5 +100,10 @@
         <p>&copy; 2026 redacted.blog. Tous droits réservés.</p>
         <p><a href="mentions.html">Mentions légales</a></p>
     </footer>
+    <a class="retour-haut" href="#haut" aria-label="Retour en haut de la page">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+
+    <script src="js/lecture.js" defer></script>
 </body>
 </html>

@@ -14,13 +14,14 @@
     <link rel="icon" href="assets/favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 
 <body>
+    <div class="progression-lecture" aria-hidden="true"><span></span></div>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <header>
+    <header id="haut">
         <a class="logo" href="index.html">
             <svg role="img" aria-label="redacted.blog, retour à l'accueil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4184 2152">
             <g transform="translate(0 2152) scale(.1 -.1)">
@@ -54,7 +55,7 @@
     <main id="contenu">
         <article class="article-page">
             <h1>Chat Control : de quoi parle-t-on, et pourquoi inquiète-t-il ?</h1>
-            <p class="date">Publié le <time datetime="2026-10-04">4 octobre 2026</time> par Lorenzo</p>
+            <p class="date">Publié le <time datetime="2026-10-04">4 octobre 2026</time> par Lorenzo · 1 min de lecture</p>
             <img src="img/3.surveillance.jpg" alt="Illustration sur le projet européen Chat Control" width="1400" height="925">
 
             <p>« Chat Control » est le surnom donné à un projet de règlement européen présenté par la Commission en 2022. Son objectif affiché : lutter contre la diffusion de contenus pédocriminels en obligeant les services de messagerie à les détecter.</p>
@@ -69,6 +70,11 @@
                 <li><strong>La surveillance de masse :</strong> tous les utilisateurs seraient analysés, sans aucun soupçon préalable.</li>
             </ul>
             <p>Des services comme Signal ont annoncé qu'ils préféreraient quitter l'Union européenne plutôt que d'affaiblir leur chiffrement. Les États membres restent divisés, et le texte continue d'évoluer au fil des négociations entre le Parlement, le Conseil et la Commission.</p>
+
+            <nav class="article-nav" aria-label="Autres articles">
+                <a class="article-nav-prec" href="article-2.html"><span>&larr; Article précédent</span>Le Royaume-Uni va-t-il interdire les VPN ?</a>
+                <a class="article-nav-suiv" href="article-4.html"><span>Article suivant &rarr;</span>iPhone Duo : Apple dévoile son premier iPhone pliable</a>
+            </nav>
 
             <a class="read-more" href="index.html#articles">&larr; Retour aux articles</a>
         </article>
@@ -95,5 +101,10 @@
         <p>&copy; 2026 redacted.blog. Tous droits réservés.</p>
         <p><a href="mentions.html">Mentions légales</a></p>
     </footer>
+    <a class="retour-haut" href="#haut" aria-label="Retour en haut de la page">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+
+    <script src="js/lecture.js" defer></script>
 </body>
 </html>
