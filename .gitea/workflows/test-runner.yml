@@ -1,0 +1,28 @@
+# Test : y a-t-il un runner Gitea Actions disponible, et sous quel nom ?
+# Chaque tâche demande un type de runner différent. Celle qui passe au vert
+# indique le nom à utiliser pour le vrai déploiement. Celles qui restent
+# « en attente » n'ont pas de runner : on peut les annuler.
+
+name: Test du runner
+
+on:
+  push:
+    paths:
+      - .gitea/workflows/test-runner.yml
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: docker
+    steps:
+      - run: echo "Runner « docker » disponible" && uname -a
+
+  ubuntu-latest:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Runner « ubuntu-latest » disponible" && uname -a
+
+  self-hosted:
+    runs-on: self-hosted
+    steps:
+      - run: echo "Runner « self-hosted » disponible" && uname -a
