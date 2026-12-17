@@ -36,4 +36,4 @@ Les articles et le guide chargent `js/lecture.js` : barre de progression de lect
 
 ## Dépôts
 
-Le dépôt principal est sur [Gitea](https://git.legaragenumerique.fr/enzo/redacted-blog). [GitHub](https://github.com/suntan6z/redacted-blog) n'est qu'un miroir mis à jour automatiquement : ne rien modifier directement dessus.
+Le dépôt principal est sur [Gitea](https://git.legaragenumerique.fr/enzo/redacted-blog), l'instance du Garage Numérique. [GitHub](https://github.com/suntan6z/redacted-blog) n'est qu'un miroir mis à jour automatiquement : ne rien modifier directement dessus.
