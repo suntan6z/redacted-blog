@@ -15,7 +15,8 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 
 <body class="page-bootstrap">
@@ -158,6 +159,13 @@
                 </article>
             </div>
         </div>
+
+        <!-- Carte Leaflet : le CNAM Paris, où je suis ma formation -->
+        <section class="carte-section">
+            <h2 class="section-title">Où je me forme</h2>
+            <p class="carte-intro">Ce blog est réalisé dans le cadre de ma formation au Conservatoire national des arts et métiers, à Paris.</p>
+            <div id="carte" class="carte" role="region" aria-label="Carte interactive : le CNAM, 292 rue Saint-Martin, Paris 3e"></div>
+        </section>
     </main>
 
     <footer>
@@ -183,6 +191,7 @@
     </footer>
 
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/leaflet/leaflet.js"></script>
     <script>
         // Galerie : c'est la barre de progression (animation CSS de 4 s) qui donne le rythme.
         // Quand la barre de l'image affichée est pleine, on passe à l'image suivante.
@@ -215,6 +224,21 @@
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             majGalerie(true);
         }
+    </script>
+    <script>
+        // Carte Leaflet centrée sur le CNAM (coordonnées OpenStreetMap)
+        const cnam = [48.86678, 2.35542];
+        const carte = L.map('carte', { scrollWheelZoom: false }).setView(cnam, 16);
+
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(carte);
+
+        L.marker(cnam, { alt: 'CNAM Paris' })
+            .addTo(carte)
+            .bindPopup('<strong>Cnam Paris</strong><br>292 rue Saint-Martin<br>75003 Paris')
+            .openPopup();
     </script>
 </body>
 </html>

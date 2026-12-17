@@ -10,7 +10,7 @@ Projet pédagogique réalisé par Lorenzo Loconsole au CNAM (DSP DevOps 2026-202
 
 Aucune installation ni compilation : ouvrir `index.html` dans un navigateur.
 
-La page « Bootstrap » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans le projet (`assets/vendor/bootstrap/`) : elle fonctionne aussi hors ligne. Seule la galerie a besoin de JavaScript pour défiler.
+La page « Bootstrap » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans le projet (`assets/vendor/bootstrap/`). Elle affiche aussi une carte [Leaflet](https://leafletjs.com/) 1.9.4 (`assets/vendor/leaflet/`) centrée sur le CNAM. Les bibliothèques sont dans le projet, mais le fond de carte OpenStreetMap a besoin d'Internet. La galerie et la carte ont besoin de JavaScript.
 
 ## Pages
 
@@ -19,7 +19,7 @@ La page « Bootstrap » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans
 | `index.html` | Accueil : derniers articles et vidéo |
 | `article-1.html` à `article-4.html` | Articles |
 | `guide.html` | Guide des applis respectueuses de la vie privée |
-| `bootstrap.html` | Thèmes du blog : galerie et cartes Bootstrap |
+| `bootstrap.html` | Thèmes du blog : galerie et cartes Bootstrap, carte Leaflet du CNAM |
 | `contact.html` | Formulaire de contact |
 | `mentions.html` | Mentions légales et crédits |
 | `404.html` | Page d'erreur (activée par `.htaccess`) |
@@ -28,6 +28,8 @@ La page « Bootstrap » (`bootstrap.html`) utilise Bootstrap 5.3, hébergé dans
 
 - Photos de la page Bootstrap : [Unsplash](https://unsplash.com/license)
 - [Bootstrap](https://getbootstrap.com/) 5.3 : licence MIT
+- [Leaflet](https://leafletjs.com/) 1.9.4 : licence BSD 2-Clause
+- Fond de carte : © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL)
 - Polices Arimo et Libre Caslon Condensed : SIL Open Font License
 
 ## Dépôts

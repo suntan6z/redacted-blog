@@ -704,3 +704,52 @@ footer a:focus-visible {
     font-size: 1.25rem;
   }
 }
+
+/* Carte Leaflet */
+
+.carte-section {
+  margin-bottom: 40px;
+}
+
+.carte-intro {
+  max-width: 600px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.carte {
+  height: 380px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  z-index: 0;
+}
+
+/* Bulles et boutons de zoom aux couleurs du site */
+.carte .leaflet-popup-content-wrapper {
+  border-radius: var(--radius);
+  font-family: "Arimo", Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+}
+
+.carte .leaflet-popup-content strong {
+  font-family: "Libre", Georgia, serif;
+  font-size: 1.1rem;
+}
+
+.carte .leaflet-bar a {
+  color: var(--text);
+}
+
+.carte .leaflet-bar a:hover {
+  color: var(--accent);
+}
+
+.carte a {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .carte {
+    height: 280px;
+  }
+}
