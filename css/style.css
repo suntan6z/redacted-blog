@@ -45,6 +45,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
 }
 
 h1,
@@ -614,31 +615,76 @@ footer a:focus-visible {
   margin-bottom: 0;
 }
 
+/* Bouton lecture / pause, en bas à droite de la galerie */
 .galerie-pause {
-  display: block;
-  margin: 10px auto 0;
-  padding: 6px 16px;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .galerie-pause:hover {
-  color: var(--accent);
+  background: var(--accent);
   border-color: var(--accent);
+}
+
+.galerie-pause:focus-visible {
+  outline-color: var(--accent-light);
+}
+
+/* Barres de progression : la barre active se remplit pendant les 4 secondes */
+.galerie .carousel-indicators [data-bs-target] {
+  position: relative;
+  width: 40px;
+  height: 4px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  opacity: 1;
+}
+
+.galerie .carousel-indicators [data-bs-target]::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: white;
+}
+
+.galerie .carousel-indicators .active::after {
+  animation: barre-progression 4s linear forwards;
+}
+
+/* En pause : la barre de l'image affichée reste pleine */
+.galerie .en-pause .carousel-indicators .active::after {
+  animation: none;
+  width: 100%;
+}
+
+@keyframes barre-progression {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
 }
 
 .galerie .carousel-indicators {
   z-index: 2;
-}
-
-.galerie .carousel-indicators .active {
-  background-color: var(--accent-light);
 }
 
 @media (max-width: 600px) {

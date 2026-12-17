@@ -15,7 +15,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 
 <body class="page-bootstrap">
@@ -60,7 +60,7 @@
 
         <!-- Galerie Bootstrap : défile toute seule toutes les 4 secondes -->
         <section class="galerie" aria-label="Galerie d'images">
-            <div id="galerie" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+            <div id="galerie" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="false">
                 <div class="carousel-indicators">
                     <button type="button" data-bs-target="#galerie" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Image 1"></button>
                     <button type="button" data-bs-target="#galerie" data-bs-slide-to="1" aria-label="Image 2"></button>
@@ -97,6 +97,10 @@
                         </div>
                     </div>
                 </div>
+                <button type="button" class="galerie-pause" id="galerie-pause" aria-label="Mettre en pause le défilement">
+                    <svg class="icone-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                    <svg class="icone-lecture" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+                </button>
                 <button class="carousel-control-prev" type="button" data-bs-target="#galerie" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Image précédente</span>
@@ -106,7 +110,6 @@
                     <span class="visually-hidden">Image suivante</span>
                 </button>
             </div>
-            <button type="button" class="galerie-pause" id="galerie-pause">Mettre en pause</button>
         </section>
 
         <!-- Grille Bootstrap : 1 colonne sur mobile, 2 sur tablette, 4 sur grand écran -->
@@ -181,10 +184,12 @@
 
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script>
-        // Bouton pause de la galerie, et pas de défilement automatique
-        // si l'utilisateur a demandé à réduire les animations
+        // Bouton lecture / pause de la galerie.
+        // Pas de défilement automatique si l'utilisateur a demandé à réduire les animations.
         const elGalerie = document.getElementById('galerie');
         const bouton = document.getElementById('galerie-pause');
+        const iconePause = bouton.querySelector('.icone-pause');
+        const iconeLecture = bouton.querySelector('.icone-lecture');
         let galerie = bootstrap.Carousel.getOrCreateInstance(elGalerie);
         let enPause = false;
 
@@ -194,12 +199,21 @@
             galerie.dispose();
             galerie = new bootstrap.Carousel(elGalerie, {
                 interval: pause ? false : 4000,
-                ride: pause ? false : 'carousel'
+                ride: pause ? false : 'carousel',
+                pause: false
             });
+            elGalerie.classList.toggle('en-pause', pause);
             if (!pause) {
+                // On relance l'animation de la barre en même temps que le minuteur
+                const barre = elGalerie.querySelector('.carousel-indicators .active');
+                barre.classList.remove('active');
+                void barre.offsetWidth;
+                barre.classList.add('active');
                 galerie.cycle();
             }
-            bouton.textContent = pause ? 'Reprendre le défilement' : 'Mettre en pause';
+            iconePause.hidden = pause;
+            iconeLecture.hidden = !pause;
+            bouton.setAttribute('aria-label', pause ? 'Reprendre le défilement' : 'Mettre en pause le défilement');
         }
 
         bouton.addEventListener('click', () => majGalerie(!enPause));
